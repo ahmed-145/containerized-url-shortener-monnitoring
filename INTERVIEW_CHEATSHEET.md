@@ -18,8 +18,8 @@ The project is a containerized microservices application designed for high obser
 **Q2: Walk me through your CI/CD pipeline.**
 > "During my DEPI training, I worked extensively with Jenkins, but for this capstone, I implemented a modern, 5-stage GitHub Actions workflow. It uses a fail-fast approach: 1) Linting, 2) npm audit for security, 3) Building Docker images, 4) Integration & k6 load testing against an ephemeral database, and 5) Aqua Trivy and GitHub CodeQL for vulnerability scanning. The pipeline acts as a strict quality gate."
 
-**Q3: I see you mentioned Terraform and Ansible on your CV. How does Infrastructure as Code (IaC) fit into your workflow?**
-> "I built reusable IaC modules to automate the provisioning of the underlying infrastructure across 5+ environments. Terraform provisions the core cloud resources (like instances, VPCs, and security groups). Once provisioned, Ansible acts as the configuration management tool to bootstrap the servers, install dependencies like Docker/Kubernetes, and enforce desired state before the CI/CD pipeline deploys the containers."
+**Q3: I see Terraform and Ansible in your skills. How does Infrastructure as Code (IaC) fit into your workflow?**
+> "In this capstone it's small. I wrote one Terraform file for an AWS VPC and a single EC2 host, with a security group, and an Ansible playbook that installs Docker and K3s. It passes terraform validate, but I never applied it to AWS, so I have not run it for real. The app itself runs on Docker Compose and on a local minikube cluster. I picked Terraform up in training and I can walk through that file and explain what each resource does."
 
 **Q4: How are you monitoring the application?**
 > "I instrumented the Node.js backend using `prom-client` to expose a `/metrics` endpoint. I created custom Counters (for total shortened URLs) and Histograms (to track request latency). Prometheus scrapes this endpoint every 10 seconds. Grafana then connects to Prometheus to visualize these RED metrics in real-time across our 19 panels and multi-channel alerting (Slack, Email, Discord)."
@@ -60,11 +60,11 @@ If the interviewer asks what you're proud of, bring these up:
 *   **The 5 Stages:** 1) Code Linting (making sure code looks nice), 2) Security Auditing (`npm audit`), 3) Docker Build (packaging the app), 4) Testing (k6 load testing), 5) Scanning (Trivy checks the Docker image for viruses/vulnerabilities).
 *   **HOW you did it technically:** You used GitHub Actions (`.github/workflows/ci-cd.yml`). You used the `actions/checkout` step to pull the code, `aquasecurity/trivy-action` to scan for CVE vulnerabilities, and `docker/build-push-action` to package the app into a container.
 
-**2. "Built reusable IaC modules with Terraform and Ansible to provision 5+ environments"**
-*   **What this means:** Instead of manually clicking buttons in AWS to create servers, you wrote code to do it.
-*   **Terraform:** You wrote `.tf` files to tell AWS: "Give me an EC2 server, a Network (VPC), and a Firewall (Security Group)."
-*   **Ansible:** Once Terraform created the blank Ubuntu server, you wrote a `playbook.yml` file. Ansible SSH'd into the server and automatically installed Docker and Kubernetes (K3s) so it was ready to host your app.
-*   **HOW you did it technically:** You wrote `terraform/main.tf` using the `hashicorp/aws` provider to deploy an `aws_instance` (EC2) and `aws_security_group`. For Ansible, you wrote `ansible/playbook.yml` using the `apt` module to install prerequisites and a `shell` module to execute the K3s installation script.
+**2. Terraform and Ansible (small, never applied)**
+*   **What this means:** Instead of clicking around in AWS, you wrote code that describes the server. It is a first, small example. It was not run against a real AWS account.
+*   **Terraform:** You wrote one `.tf` file that describes an EC2 server, a network (VPC) and a firewall (Security Group).
+*   **Ansible:** You wrote a `playbook.yml` that is meant to install Docker and Kubernetes (K3s) on a fresh Ubuntu server. You did not run it end to end on a Terraform-created server.
+*   **How you did it technically:** `terraform/main.tf` uses the `hashicorp/aws` provider with an `aws_instance` and an `aws_security_group`. `ansible/playbook.yml` uses the `apt` module for prerequisites and a `shell` task to run the K3s install script. If asked: "I wrote it and validated it, I haven't applied it."
 
 **3. "Kubernetes deployment with HPA and PodDisruptionBudgets"**
 *   **Kubernetes (K8s):** The system that manages your Docker containers. If a container crashes, K8s restarts it.
