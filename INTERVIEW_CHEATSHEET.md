@@ -4,8 +4,8 @@
 The project is a containerized microservices application designed for high observability. At its core, it features a Node.js/Express backend that handles URL shortening logic via an SQLite database, and a Vanilla JS frontend for the user interface. The entire stack is orchestrated locally using Docker Compose and Kubernetes, with a dedicated observability layer featuring Prometheus for metric scraping, Grafana for real-time visualization, and a custom Cerebras AI microservice that automatically analyzes those metrics to generate DevOps health reports.
 
 ## 📊 The "Numbers" (Use these if asked about scale)
-*   **Performance (Load Testing):** "We achieved 1,752 req/sec on the shorten endpoint (POST /api/shorten) with a P95 latency of 68ms, measured with Apache Bench at 100 concurrent users on my laptop."
-*   **Uptime Target:** "Designed for 99.93% uptime, utilizing Kubernetes Pod Disruption Budgets (PDBs) and HPA (Horizontal Pod Autoscaling) to ensure high availability."
+*   **Performance (Load Testing):** "We achieved 1,752 req/sec on the shorten endpoint (POST /api/shorten) with a P95 latency of 68ms, measured with Apache Bench at 100 concurrent users on my laptop. That was a local test, not a production run."
+*   **Uptime:** "In a 10-minute sustained local load test at 30 concurrent users, 99.93% of the requests succeeded. That is a local test result, not a measured production uptime. High availability was the target, using Kubernetes Pod Disruption Budgets (PDBs) and HPA (Horizontal Pod Autoscaling)."
 *   **Monitoring Panels:** "We built 19 Grafana panels distributed across 3 specialized dashboards (Main Monitoring, Analytics, and System Health)."
 *   **Disaster Recovery:** "Implemented automated disaster recovery scripts achieving a 15-minute Recovery Time Objective (RTO), backed by Docker volumes for data persistence."
 *   **Security Audit:** "Conducted rigorous scanning via Trivy and npm audit, resulting in a B+ security grade with zero critical vulnerabilities."
@@ -18,8 +18,8 @@ The project is a containerized microservices application designed for high obser
 **Q2: Walk me through your CI/CD pipeline.**
 > "During my DEPI training, I worked extensively with Jenkins, but for this capstone, I implemented a modern, 5-stage GitHub Actions workflow. It uses a fail-fast approach: 1) Linting, 2) npm audit for security, 3) Building Docker images, 4) Integration & k6 load testing against an ephemeral database, and 5) Aqua Trivy and GitHub CodeQL for vulnerability scanning. The pipeline acts as a strict quality gate."
 
-**Q3: I see you mentioned Terraform and Ansible on your CV. How does Infrastructure as Code (IaC) fit into your workflow?**
-> "I built reusable IaC modules to automate the provisioning of the underlying infrastructure across 5+ environments. Terraform provisions the core cloud resources (like instances, VPCs, and security groups). Once provisioned, Ansible acts as the configuration management tool to bootstrap the servers, install dependencies like Docker/Kubernetes, and enforce desired state before the CI/CD pipeline deploys the containers."
+**Q3: I see Terraform and Ansible in your skills. How does Infrastructure as Code (IaC) fit into your workflow?**
+> "In this capstone it's small. I wrote one Terraform file for an AWS VPC and a single EC2 host, with a security group, and an Ansible playbook that installs Docker and K3s. It passes terraform validate, but I never applied it to AWS, so I have not run it for real. The app itself runs on Docker Compose and on a local minikube cluster. I picked Terraform up in training and I can walk through that file and explain what each resource does."
 
 **Q4: How are you monitoring the application?**
 > "I instrumented the Node.js backend using `prom-client` to expose a `/metrics` endpoint. I created custom Counters (for total shortened URLs) and Histograms (to track request latency). Prometheus scrapes this endpoint every 10 seconds. Grafana then connects to Prometheus to visualize these RED metrics in real-time across our 19 panels and multi-channel alerting (Slack, Email, Discord)."
@@ -60,11 +60,11 @@ If the interviewer asks what you're proud of, bring these up:
 *   **The 5 Stages:** 1) Code Linting (making sure code looks nice), 2) Security Auditing (`npm audit`), 3) Docker Build (packaging the app), 4) Testing (k6 load testing), 5) Scanning (Trivy checks the Docker image for viruses/vulnerabilities).
 *   **HOW you did it technically:** You used GitHub Actions (`.github/workflows/ci-cd.yml`). You used the `actions/checkout` step to pull the code, `aquasecurity/trivy-action` to scan for CVE vulnerabilities, and `docker/build-push-action` to package the app into a container.
 
-**2. "Built reusable IaC modules with Terraform and Ansible to provision 5+ environments"**
-*   **What this means:** Instead of manually clicking buttons in AWS to create servers, you wrote code to do it.
-*   **Terraform:** You wrote `.tf` files to tell AWS: "Give me an EC2 server, a Network (VPC), and a Firewall (Security Group)."
-*   **Ansible:** Once Terraform created the blank Ubuntu server, you wrote a `playbook.yml` file. Ansible SSH'd into the server and automatically installed Docker and Kubernetes (K3s) so it was ready to host your app.
-*   **HOW you did it technically:** You wrote `terraform/main.tf` using the `hashicorp/aws` provider to deploy an `aws_instance` (EC2) and `aws_security_group`. For Ansible, you wrote `ansible/playbook.yml` using the `apt` module to install prerequisites and a `shell` module to execute the K3s installation script.
+**2. Terraform and Ansible (small, never applied)**
+*   **What this means:** Instead of clicking around in AWS, you wrote code that describes the server. It is a first, small example. It was not run against a real AWS account.
+*   **Terraform:** You wrote one `.tf` file that describes an EC2 server, a network (VPC) and a firewall (Security Group).
+*   **Ansible:** You wrote a `playbook.yml` that is meant to install Docker and Kubernetes (K3s) on a fresh Ubuntu server. You did not run it end to end on a Terraform-created server.
+*   **How you did it technically:** `terraform/main.tf` uses the `hashicorp/aws` provider with an `aws_instance` and an `aws_security_group`. `ansible/playbook.yml` uses the `apt` module for prerequisites and a `shell` task to run the K3s install script. If asked: "I wrote it and validated it, I haven't applied it."
 
 **3. "Kubernetes deployment with HPA and PodDisruptionBudgets"**
 *   **Kubernetes (K8s):** The system that manages your Docker containers. If a container crashes, K8s restarts it.
@@ -88,10 +88,10 @@ If the interviewer asks what you're proud of, bring these up:
 *   **15-minute RTO (Recovery Time Objective):** You wrote bash scripts (`backup_all.sh` and `restore_all.sh`). If the whole server explodes, you can run the restore script and have the entire app back online in under 15 minutes.
 *   **HOW you did it technically:** For disaster recovery, you wrote `scripts/backup_all.sh` which copies the SQLite database and compresses it into a `.tar.gz` archive. For persistence, you mapped a Docker volume (`db-data:/app/data`) in `docker-compose.yml`, and mapped a `PersistentVolumeClaim` (PVC) in Kubernetes (`k8s/02-volumes.yaml`).
 
-**7. "load testing ... 1,752 req/sec ... P95 latency 68ms"**
+**7. "load testing ... 1,752 req/sec ... P95 latency 68ms" (measured locally with Apache Bench, not in production)**
 *   **What this means:** You load tested the application by simulating 100 users making 10,000 requests.
 *   **1,752 req/sec:** The optimized app handled 1,752 shorten requests every single second without database lockups by using in-memory cache-aside lookups and transactional click-count write buffering. The same test before the optimization managed 86 req/sec.
-*   **P95 latency of 68ms:** 95% of those requests finished in 68 milliseconds or less under concurrent load (13ms at 10 users).
+*   **P95 latency of 68ms:** 95% of those requests finished in 68 milliseconds or less under concurrent load (13ms at 10 users). All of these were measured on my laptop, not in production.
 *   **HOW you did it technically:** You enabled SQLite Write-Ahead Logging (WAL) and synchronous NORMAL modes, implemented an in-memory caching layer for code-to-URL mappings, and batch-updated redirect clicks every 5 seconds to eliminate synchronous database write locks. You re-measured this with ApacheBench (`ab`) on 29 Nov 2026, before and after the optimization, at 10, 50 and 100 concurrent users.
 
 **8. Nginx (From your Skills Section)**

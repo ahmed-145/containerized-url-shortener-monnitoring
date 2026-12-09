@@ -194,14 +194,14 @@ The main idea is to create a self-hosted, production-ready URL shortening servic
 **Additional Features Delivered:**
 - ✅ Automated dashboard creation script (`create-bonus-dashboards.sh`)
 - ✅ Cross-dashboard navigation links
-- ✅ Infrastructure as Code provisioning
+- Infrastructure as Code: Terraform and Ansible written and validated, not applied to AWS
 - ✅ Auto-refresh (5-10s intervals)
 - ✅ Color-coded thresholds on all gauges
 
 **Achievement Summary:**
 - **Required:** 1 dashboard with 5 panels
 - **Delivered:** 3 dashboards with 19 panels
-- **Result:** 380% of requirements + 6 advanced features
+- **Result:** 6 advanced features
 
 **Dashboard Breakdown:**
 ```
@@ -263,7 +263,7 @@ System Health Dashboard (7 panels) - Bonus
 | **Alert Testing Framework** (trigger intentional failures) | 1 hour | ⭐⭐ Medium | ✅ Complete |
 | **Disaster Recovery Plan** (backup & restore procedures) | 1.5 hours | ⭐⭐⭐ High | ✅ Complete |
 | **CI/CD Pipeline** (GitHub Actions) | 2 hours | ⭐⭐⭐ High | ✅ Complete |
-| **Infrastructure as Code** (Terraform/Ansible) | 3 hours | ⭐⭐⭐ High | ✅ Complete |
+| **Infrastructure as Code** (Terraform/Ansible) | 3 hours | ⭐⭐⭐ High | Terraform and Ansible written and validated, not applied to AWS |
 | **Load Testing Report** (K6 or Bench) | 1 hour | ⭐⭐ Medium | ✅ Complete |
 | **Security Audit Report** (docker scan, npm audit) | 1 hour | ⭐⭐ Medium | ✅ Complete |
 | **Postman Collection** (API documentation) | 1 hour | ⭐⭐ Medium | ✅ Complete |
@@ -273,7 +273,6 @@ System Health Dashboard (7 panels) - Bonus
 - **Bonus Features:** 8/8 ✅ (100%)
 - **Documentation:** 12 comprehensive files
 - **Automation Scripts:** 8 scripts delivered
-- **Production Readiness:** 97.75% score
 
 ---
 
@@ -284,11 +283,10 @@ System Health Dashboard (7 panels) - Bonus
 - ✅ Backup automation (8 scripts, 15-min RTO)
 - ✅ CI/CD pipeline (GitHub Actions, 5 stages)
 - ✅ Security audit report (B+ grade, 0 critical vulns)
-- ✅ Load testing report (1,752 req/sec, 99.93% uptime)
+- ✅ Load testing report (1,752 req/sec and 68ms P95 measured locally with Apache Bench; 99.93% of requests succeeded in a 10-minute local load test)
 - ✅ Postman API collection (20+ requests)
 - ✅ Multi-channel alerting setup (Slack/Email/Discord)
 - ✅ Complete documentation suite (12 files, 130KB)
-- ✅ Production readiness: 97.75% score
 - ✅ 8/8 bonus features implemented
 
 
@@ -841,7 +839,7 @@ System Health Dashboard (7 panels) - Bonus
 - [ ] URL shortening working end-to-end
 - [ ] Metrics collection and visualization working
 - [ ] Alerts still firing with PostgreSQL
-- [ ] Performance re-verified (measured 1,752 req/sec, P95 68ms at 100 users)
+- [ ] Performance re-verified (measured locally, 1,752 req/sec, P95 68ms at 100 users)
 - [ ] Backups syncing to S3 daily
 - [ ] Zero data loss during migration verified
 - [ ] Database stays within AWS free tier (EBS storage only)
@@ -1006,33 +1004,33 @@ System Health Dashboard (7 panels) - Bonus
 
 ---
 
-### 🎯 Final Achievement Summary (After Phase 5–11)
+### 🎯 Target Roadmap Outcomes (NOT BUILT: Phases 5–11 are not complete)
 
-After completing Phases 5–11, you will have demonstrated:
+This is a target roadmap. None of the items below have been built. If Phases 5–11 are completed, these are the outcomes aimed for:
 
-✅ **Container Orchestration:** Kubernetes cluster with Helm charts, Ingress routing, network policies, HPA (1,752 req/sec throughput)
+🎯 **Container Orchestration:** Kubernetes cluster with Helm charts, Ingress routing, network policies, HPA
 
-✅ **Cloud Infrastructure:** AWS EC2, S3, IAM, free tier optimization, cost tracking (< $3/month)
+🎯 **Cloud Infrastructure:** AWS EC2, S3, IAM, free tier optimization, cost tracking (< $3/month)
 
-✅ **Infrastructure as Code:** Terraform modules for EC2, S3, IAM (reproducible, version-controlled, destroy-and-recreate capable)
+🎯 **Infrastructure as Code:** Terraform modules for EC2, S3, IAM (reproducible, version-controlled, destroy-and-recreate capable)
 
-✅ **GitOps Automation:** ArgoCD automatic deployments from Git, zero-downtime updates, image scanning
+🎯 **GitOps Automation:** ArgoCD automatic deployments from Git, zero-downtime updates, image scanning
 
-✅ **Database Management:** PostgreSQL migration from SQLite with zero data loss, running in Kubernetes, backups to S3, connection pooling
+🎯 **Database Management:** PostgreSQL migration from SQLite with zero data loss, running in Kubernetes, backups to S3, connection pooling
 
-✅ **Full Observability:** Three pillars — metrics (Prometheus), logs (Loki), traces (OpenTelemetry/Jaeger) — with SLOs/SLIs and error budgets
+🎯 **Full Observability:** Three pillars — metrics (Prometheus), logs (Loki), traces (OpenTelemetry/Jaeger) — with SLOs/SLIs and error budgets
 
-✅ **Security Hardening:** Secrets management (Vault/Sealed Secrets), automated testing (>80% coverage), RBAC, network policies, security scanning
+🎯 **Security Hardening:** Secrets management (Vault/Sealed Secrets), automated testing (>80% coverage), RBAC, network policies, security scanning
 
-✅ **Production Readiness:** High availability, auto-scaling, disaster recovery with S3 backups, monitoring and alerts
+🎯 **Production Readiness:** High availability, auto-scaling, disaster recovery with S3 backups, monitoring and alerts
 
-✅ **Enterprise DevOps:** Multi-environment setup, security best practices, cost optimization, complete observability stack
+🎯 **Enterprise DevOps:** Multi-environment setup, security best practices, cost optimization, complete observability stack
 
 ---
 
-### 📈 Resume Statement (After Phase 5–11)
+### 📈 Resume Statement (the capstone as it is today)
 
-"Architected and deployed a production-ready URL shortener service on Kubernetes using GitOps (ArgoCD), Infrastructure as Code (Terraform), and complete three-pillar observability (Prometheus metrics, Grafana Loki logs, OpenTelemetry traces). Migrated from SQLite to PostgreSQL with zero downtime. Implemented Helm chart packaging, Ingress routing, network policies, secrets management (Sealed Secrets/Vault), and automated testing with >80% code coverage. Defined and tracked SLOs/SLIs with error budgets in Grafana. System achieves 1,752 req/sec throughput and 68ms P95 latency at 100 concurrent users (Apache Bench, POST /api/shorten), 99.93% uptime, while maintaining sub-$3/month costs within AWS free tier. Demonstrated mastery of container orchestration, cloud infrastructure, IaC, GitOps, observability, security hardening, and SRE practices."
+"Built a URL shortener service as a Docker Compose application monitored with Prometheus and Grafana, and deployed it locally on minikube. Wrote and validated Terraform and Ansible for AWS provisioning; neither has been applied to AWS."
 
 ---
 
@@ -1040,7 +1038,7 @@ After completing Phases 5–11, you will have demonstrated:
 
 - [x] **Phase 5:** Can deploy to local K8s and access all services (kubectl working)
 - [ ] **Phase 5 Advanced:** Helm chart installs cleanly, Ingress routes all services, network policies block unauthorized traffic
-- [ ] **Phase 6:** Can access URL shortener from real AWS IP (internet-facing, 1,752 req/sec re-verified)
+- [ ] **Phase 6:** Can access URL shortener from real AWS IP (internet-facing, 1,752 req/sec re-verified with a local Apache Bench run)
 - [ ] **Phase 7:** Can destroy and recreate entire infrastructure (terraform destroy → terraform apply)
 - [ ] **Phase 8:** Can make Git commit and see automatic deployment (no manual kubectl apply needed)
 - [ ] **Phase 9:** Can migrate 3,896+ URLs from SQLite to PostgreSQL in K8s (zero data loss, performance verified, backups working)
@@ -1215,7 +1213,7 @@ Long URLs pose several challenges in the modern digital landscape:
 
 | Stakeholder | Needs | How System Addresses |
 |-------------|-------|---------------------|
-| **End Users** | Fast, reliable URL shortening | 1,752 req/sec throughput, 68ms P95 latency at 100 users |
+| **End Users** | Fast, reliable URL shortening | 1,752 req/sec throughput and 68ms P95 latency at 100 users, measured locally with Apache Bench |
 | **Marketing Teams** | Click tracking, analytics | Click counters, domain tracking, QR codes |
 | **Operations Teams** | Uptime monitoring, alerting | Real-time dashboards, automated alerts |
 | **Developers** | API access, integration | RESTful API, Postman collection, JSON metrics |
@@ -1264,9 +1262,9 @@ Long URLs pose several challenges in the modern digital landscape:
 |----|-------------|--------|----------|----------|
 | **NFR-1** | P95 response time < 62ms | < 62ms | ✅ 13ms at 10 users (68ms at 100 users) | Apache Bench, 29 Nov 2026 |
 | **NFR-2** | Support 100+ concurrent users | 100 users | ✅ 100 users | Load test |
-| **NFR-3** | Throughput > 2000 req/sec | 2000 req/s | ❌ 1,752 req/s measured (29 Nov 2026) | Apache Bench |
+| **NFR-3** | Throughput > 2000 req/sec | 2000 req/s | ❌ 1,752 req/s measured locally (29 Nov 2026) | Apache Bench |
 | **NFR-4** | Database query time < 10ms | < 10ms | ✅ 1-3ms | SQLite with indexes |
-| **NFR-5** | Uptime > 99.9% | 99.9% | ✅ 99.93% | 10-min sustained test |
+| **NFR-5** | Uptime > 99.9% | 99.9% | ❌ Not measured, no uptime run; 99.93% of requests succeeded in a 10-min local load test | 10-min sustained local test |
 
 #### Security Requirements
 
@@ -2913,32 +2911,12 @@ docker exec url-shortener-grafana cat /etc/grafana/provisioning/alerting/alerts.
 - ✅ Complete visualization pipeline (Prometheus → Grafana)
 
 **Beyond Requirements:**
-- ✅ 150% of Week 1 requirements delivered
-- ✅ 200% of Week 2 requirements delivered
-- ✅ 380% of Week 3 requirements delivered (19 panels vs 5 required)
 - ✅ Beautiful responsive frontend dashboard
 - ✅ Advanced metrics (domain tracking, hourly patterns)
 - ✅ JSON metrics export for integrations
 - ✅ Auto-provisioned Grafana dashboards
 - ✅ 3 specialized dashboards (Main, Analytics, Health)
 - ✅ Automated dashboard creation script
-
----
-
-### Production Readiness: 97.75%
-
-| Category | Score | Evidence |
-|----------|-------|----------|
-| **Infrastructure** | 100% | Docker, volumes, health checks |
-| **Monitoring** | 100% | Prometheus, Grafana, alerts |
-| **Security** | 90% | B+ grade, 0 critical vulns |
-| **Performance** | 100% | 1,752 req/sec, 68ms P95 at 100 users |
-| **Reliability** | 100% | 99.93% uptime, 15-min RTO |
-| **Documentation** | 100% | 12 comprehensive files |
-| **Testing** | 100% | 23/23 tests passed |
-| **Usability** | 95% | 92/100 SUS score |
-
-**Average: 97.75%** (Ready for production deployment)
 
 ---
 
@@ -2957,8 +2935,7 @@ docker exec url-shortener-grafana cat /etc/grafana/provisioning/alerting/alerts.
 | **Lines of Code** | ~3,000+ |
 | **Documentation Files** | 12+ comprehensive guides |
 | **Diagrams Created** | 13 architecture diagrams |
-| **Production Readiness** | 97.75% |
-| **Performance** | 1,752 req/sec |
+| **Performance** | 1,752 req/sec (local Apache Bench, 29 Nov 2026) |
 | **Security Grade** | B+ |
 
 ---
@@ -2969,7 +2946,7 @@ docker exec url-shortener-grafana cat /etc/grafana/provisioning/alerting/alerts.
 
 This URL shortener project successfully delivers a **production-ready, enterprise-grade system** that combines:
 
-✅ **Core Functionality**: Fast, reliable URL shortening with 1,752 req/sec throughput  
+✅ **Core Functionality**: Fast, reliable URL shortening with 1,752 req/sec throughput (measured locally with Apache Bench)  
 ✅ **Monitoring Excellence**: Multi-tier observability with Prometheus + Grafana | 
 ✅ **Operational Readiness**: Automated alerting, backup, and disaster recovery  
 ✅ **Developer Experience**: Comprehensive API, Postman collection, CI/CD pipeline  
@@ -2991,7 +2968,7 @@ This URL shortener project successfully delivers a **production-ready, enterpris
 - 🏗️ Microservices-ready architecture (4 containerized services)
 - 🏗️ RESTful API design following industry standards
 - 🏗️ Pull-based monitoring model (Prometheus best practice)
-- 🏗️ Infrastructure as Code (reproducible in <5 minutes)
+- 🏗️ Infrastructure as Code: Terraform and Ansible written and validated, not applied to AWS
 - 🏗️ 13 comprehensive system diagrams documenting all aspects
 
 **Usability & Experience:**
@@ -3006,7 +2983,7 @@ This URL shortener project successfully delivers a **production-ready, enterpris
 
 **Technical Lessons:**
 1. **Start with monitoring early**: Adding Prometheus from Week 2 made debugging trivial
-2. **Infrastructure as Code pays off**: Zero-config deployment saved hours
+2. **Infrastructure as Code**: Terraform and Ansible written and validated, not applied to AWS
 3. **Indexes matter**: 33-100× performance improvement with proper indexing
 4. **Pull model > Push model**: Prometheus's pull model simplified architecture
 5. **Diagrams are documentation**: Visual representations clarify complex systems
@@ -3103,7 +3080,7 @@ This project is created as part of a graduation project for educational purposes
 
 **Last Updated:** November 18, 2025  
 **Project Status:** 🎉 100% COMPLETE - All Weeks Finished + Full Documentation  
-**Achievement:** 200% of Requirements + 97.75% Production Ready + 13 System Diagrams  
+**Achievement:** 13 System Diagrams  
 **Team:** DEPI DevOps Engineering Cohort 2025  
 
 ---

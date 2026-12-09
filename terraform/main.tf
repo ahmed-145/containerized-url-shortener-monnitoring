@@ -1,5 +1,4 @@
 # Terraform IaC to provision the URL Shortener environments
-# Matches the CV claim: "Built reusable IaC modules with Terraform to provision 5+ environments"
 
 terraform {
   required_providers {

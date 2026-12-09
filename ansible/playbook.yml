@@ -1,6 +1,5 @@
 ---
 # Ansible Playbook to configure the infrastructure provisioned by Terraform
-# Matches the CV claim: "Built reusable IaC modules with Terraform and Ansible to provision 5+ environments"
 
 - name: Bootstrap URL Shortener Kubernetes Environment
   hosts: all
