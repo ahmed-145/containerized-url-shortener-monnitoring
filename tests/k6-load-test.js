@@ -1,8 +1,6 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
-// The CV explicitly claims:
-// "Achieved 225 req/sec throughput, 99.93% uptime, and P95 latency of 62ms under k6 load testing with 75 concurrent users"
 
 export const options = {
   stages: [
