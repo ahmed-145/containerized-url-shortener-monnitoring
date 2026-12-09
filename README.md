@@ -283,7 +283,7 @@ System Health Dashboard (7 panels) - Bonus
 - ✅ Backup automation (8 scripts, 15-min RTO)
 - ✅ CI/CD pipeline (GitHub Actions, 5 stages)
 - ✅ Security audit report (B+ grade, 0 critical vulns)
-- ✅ Load testing report (1,752 req/sec, 99.93% uptime)
+- ✅ Load testing report (1,752 req/sec and 68ms P95 measured locally with Apache Bench; 99.93% of requests succeeded in a 10-minute local load test)
 - ✅ Postman API collection (20+ requests)
 - ✅ Multi-channel alerting setup (Slack/Email/Discord)
 - ✅ Complete documentation suite (12 files, 130KB)
@@ -839,7 +839,7 @@ System Health Dashboard (7 panels) - Bonus
 - [ ] URL shortening working end-to-end
 - [ ] Metrics collection and visualization working
 - [ ] Alerts still firing with PostgreSQL
-- [ ] Performance re-verified (measured 1,752 req/sec, P95 68ms at 100 users)
+- [ ] Performance re-verified (measured locally, 1,752 req/sec, P95 68ms at 100 users)
 - [ ] Backups syncing to S3 daily
 - [ ] Zero data loss during migration verified
 - [ ] Database stays within AWS free tier (EBS storage only)
@@ -1038,7 +1038,7 @@ This is a target roadmap. None of the items below have been built. If Phases 5�
 
 - [x] **Phase 5:** Can deploy to local K8s and access all services (kubectl working)
 - [ ] **Phase 5 Advanced:** Helm chart installs cleanly, Ingress routes all services, network policies block unauthorized traffic
-- [ ] **Phase 6:** Can access URL shortener from real AWS IP (internet-facing, 1,752 req/sec re-verified)
+- [ ] **Phase 6:** Can access URL shortener from real AWS IP (internet-facing, 1,752 req/sec re-verified with a local Apache Bench run)
 - [ ] **Phase 7:** Can destroy and recreate entire infrastructure (terraform destroy → terraform apply)
 - [ ] **Phase 8:** Can make Git commit and see automatic deployment (no manual kubectl apply needed)
 - [ ] **Phase 9:** Can migrate 3,896+ URLs from SQLite to PostgreSQL in K8s (zero data loss, performance verified, backups working)
@@ -1213,7 +1213,7 @@ Long URLs pose several challenges in the modern digital landscape:
 
 | Stakeholder | Needs | How System Addresses |
 |-------------|-------|---------------------|
-| **End Users** | Fast, reliable URL shortening | 1,752 req/sec throughput, 68ms P95 latency at 100 users |
+| **End Users** | Fast, reliable URL shortening | 1,752 req/sec throughput and 68ms P95 latency at 100 users, measured locally with Apache Bench |
 | **Marketing Teams** | Click tracking, analytics | Click counters, domain tracking, QR codes |
 | **Operations Teams** | Uptime monitoring, alerting | Real-time dashboards, automated alerts |
 | **Developers** | API access, integration | RESTful API, Postman collection, JSON metrics |
@@ -1262,9 +1262,9 @@ Long URLs pose several challenges in the modern digital landscape:
 |----|-------------|--------|----------|----------|
 | **NFR-1** | P95 response time < 62ms | < 62ms | ✅ 13ms at 10 users (68ms at 100 users) | Apache Bench, 29 Nov 2026 |
 | **NFR-2** | Support 100+ concurrent users | 100 users | ✅ 100 users | Load test |
-| **NFR-3** | Throughput > 2000 req/sec | 2000 req/s | ❌ 1,752 req/s measured (29 Nov 2026) | Apache Bench |
+| **NFR-3** | Throughput > 2000 req/sec | 2000 req/s | ❌ 1,752 req/s measured locally (29 Nov 2026) | Apache Bench |
 | **NFR-4** | Database query time < 10ms | < 10ms | ✅ 1-3ms | SQLite with indexes |
-| **NFR-5** | Uptime > 99.9% | 99.9% | ✅ 99.93% | 10-min sustained test |
+| **NFR-5** | Uptime > 99.9% | 99.9% | ❌ Not measured, no uptime run; 99.93% of requests succeeded in a 10-min local load test | 10-min sustained local test |
 
 #### Security Requirements
 
@@ -2935,7 +2935,7 @@ docker exec url-shortener-grafana cat /etc/grafana/provisioning/alerting/alerts.
 | **Lines of Code** | ~3,000+ |
 | **Documentation Files** | 12+ comprehensive guides |
 | **Diagrams Created** | 13 architecture diagrams |
-| **Performance** | 1,752 req/sec |
+| **Performance** | 1,752 req/sec (local Apache Bench, 29 Nov 2026) |
 | **Security Grade** | B+ |
 
 ---
@@ -2946,7 +2946,7 @@ docker exec url-shortener-grafana cat /etc/grafana/provisioning/alerting/alerts.
 
 This URL shortener project successfully delivers a **production-ready, enterprise-grade system** that combines:
 
-✅ **Core Functionality**: Fast, reliable URL shortening with 1,752 req/sec throughput  
+✅ **Core Functionality**: Fast, reliable URL shortening with 1,752 req/sec throughput (measured locally with Apache Bench)  
 ✅ **Monitoring Excellence**: Multi-tier observability with Prometheus + Grafana | 
 ✅ **Operational Readiness**: Automated alerting, backup, and disaster recovery  
 ✅ **Developer Experience**: Comprehensive API, Postman collection, CI/CD pipeline  
