@@ -9,9 +9,9 @@ export const options = {
     { duration: '30s', target: 0 },  // Ramp down to 0 users
   ],
   thresholds: {
-    // 95% of requests must complete within 62ms to match CV claim
+    // 95% of requests must complete within 62ms
     http_req_duration: ['p(95)<62'], 
-    // Error rate must be less than 0.07% (99.93% uptime)
+    // Error rate below 0.07%
     http_req_failed: ['rate<0.0007'],
   },
 };
