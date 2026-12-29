@@ -10,7 +10,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
-# ADD THIS - Required for CodeQL upload
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   security-events: write
@@ -24,6 +27,7 @@ jobs:
   # Job 1: Linting and Code Quality
   lint:
     name: Lint Code
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -58,6 +62,7 @@ jobs:
   # Job 2: Security Scanning
   security:
     name: Security Scan
+    timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -70,37 +75,32 @@ jobs:
           cache: 'npm'
           cache-dependency-path: backend/package-lock.json
 
-      - name: Run npm audit
+      # Known high: tar 7.x. Fixes require 8.x, which needs separate
+      # SQLite build compatibility testing. Review on 2027-01-12.
+      # GHSA-25mm-r35j-6hgm, GHSA-mhqm-9wj8-w7r4, GHSA-jmj2-9c5q-vw73
+      # GHSA-hqgx-p3r3-2cfg, GHSA-gvrf-jx37-rjv5, GHSA-6wwr-g865-f46r
+      # GHSA-4pf9-5fpx-xmr6, GHSA-3wwj-8j6r-q339, GHSA-98v3-7xjr-fg83
+      # GHSA-wpwg-r92p-fjjh, GHSA-rgjp-p5j7-w36x, GHSA-qv2w-fc3h-pm27
+      # GHSA-mpg7-vg3p-wc3m, GHSA-ffhw-4r4q-5cwv, GHSA-7c32-79xj-j3jp
+      # GHSA-72fp-85cc-g945, GHSA-xm6h-2993-3ch9, GHSA-9hmx-4f52-v64x
+      # GHSA-5qxq-cgm8-6j7r, GHSA-343g-5v7x-x325, GHSA-9239-v992-p74f
+      - name: Check for critical vulnerabilities
         working-directory: ./backend
         run: |
-          npm audit --audit-level=moderate || true
-          npm audit --json > audit-results.json || true
+          npm audit --audit-level=critical --json > audit-results.json
+          jq -e '.metadata.vulnerabilities' audit-results.json
 
       - name: Upload audit results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: security-audit
           path: backend/audit-results.json
 
-      - name: Check for critical vulnerabilities
-        working-directory: ./backend
-        run: |
-          CRITICAL=$(npm audit --json | jq '.metadata.vulnerabilities.critical // 0')
-          if [ "$CRITICAL" -gt 0 ]; then
-            echo "❌ Found $CRITICAL critical vulnerabilities"
-            exit 1
-          else
-            echo "✅ No critical vulnerabilities found"
-            HIGH=$(npm audit --json | jq '.metadata.vulnerabilities.high // 0')
-            if [ "$HIGH" -gt 0 ]; then
-              echo "⚠️  Found $HIGH high vulnerabilities (build-time dependencies - acceptable)"
-            fi
-          fi
-        continue-on-error: false
-
   # Job 3: Build and Test
   build:
     name: Build & Test
+    timeout-minutes: 25
     runs-on: ubuntu-latest
     needs: [lint, security]
     steps:
@@ -134,7 +134,7 @@ jobs:
 
       - name: Start services
         run: |
-          sudo chmod -R 777 grafana prometheus reports
+          mkdir -p reports
           if ! docker compose up -d; then
             echo "=== DOCKER COMPOSE UP FAILED ==="
             docker compose logs
@@ -235,6 +235,7 @@ jobs:
   # Job 4: Docker Image Security Scan
   docker-scan:
     name: Scan Docker Images
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     needs: build
     permissions:

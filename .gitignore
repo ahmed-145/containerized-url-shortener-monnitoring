@@ -40,3 +40,9 @@ data/
 *.db
 *.db-wal
 *.db-shm
+
+# Local notes and generated reports
+/INTERVIEW_CHEATSHEET.md
+reports/
+report_*.pdf
+!docs/evidence/report_2026-01-27T03-57-44-536Z.pdf
